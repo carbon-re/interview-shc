@@ -21,6 +21,20 @@ Your interviewer can provide an access key and secret so that you can access a s
 ## The task
 
 You must build a lambda function that:
+- Calculates the specific heat consumption of a cement plant
+- Returns the calculated values
+
+## The data
+
+## The calculation
+
+The specific heat consumption of a plant is
+
+(heat) / (mass of clinker)
+
+where mass of clinker = (mass of **raw meal** / **clinker ratio**)
+and heat = the sum of (mass of fuel * **net calorific value**)  for each fuel
+ 
 
 - Reads a CSV file from S3
 - Calculates the specific heat consumption of a cement plant
@@ -28,8 +42,9 @@ You must build a lambda function that:
 
 ## The data
 
-Each cement plant has a CSV file stored in an S3 bucket. The files are in this repository at `src/infra/plant-data`.
+Each cement plant has a CSV file st(heat) / (mass of clinker)ored in an S3 bucket. The files are in this repository at `src/infra/plant-data`.
 Each csv file is accompanied with a README.
+
 The csvs and readmes are uploaded to an S3 bucket with a random name in the root of the bucket, eg. "$BUCKET_NAME/abc.csv" and "$BUCKET_NAME/abc.README.md"
 
 We suggest starting with `abc.csv` (Al Buraimi Cement).
@@ -76,11 +91,15 @@ We recommend using unit tests to make sure that your code works as expected. In 
 There is a script under `src/tool` for each plant, that will
 
 - Invoke your lambda function
+You can build the lambda file by running `pants package ::` in the root of the repository. This will build a zip file containing your source code in `dist`. The zip file will contain the file `src/python/soft_sensors/handler.py`, plus any libraries or files that you import.
+
+## Deploying the lambda
+
 - Check that the result matches the expected output
 
 eg. `src/tool/test-abc.sh`
 
-If the lambda raises an error, or the output doesn't match, some diagnostic info, including any logs or print statements from your lambda, will be printed to the screen.
+If the lambda raises a`n error, or the output doesn't match, some diagnostic info, including any logs or print statements from your lambda, will be printed to the screen.
 
 ## Tips
 

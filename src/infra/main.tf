@@ -1,5 +1,5 @@
 module "lambda_function" {
-  source = "terraform-aws-modules/lambda/aws"
+  source  = "terraform-aws-modules/lambda/aws"
   version = "~> 7.0"
 
   function_name = "shc-calculator"
@@ -8,8 +8,23 @@ module "lambda_function" {
   runtime       = "python3.11"
   memory_size   = 512
 
-  attach_policy = true
-  policy = "arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess"
+  environment_variables = {
+    BUCKET_NAME = aws_s3_bucket.this.bucket
+  }
+
+  attach_policy_statements = true
+  policy_statements = {
+    s3_list = {
+      effect    = "Allow"
+      actions   = ["s3:ListBucket"]
+      resources = [aws_s3_bucket.this.arn]
+    }
+    s3_read_write = {
+      effect    = "Allow"
+      actions   = ["s3:GetObject", "s3:PutObject"]
+      resources = ["${aws_s3_bucket.this.arn}/*"]
+    }
+  }
 
   create_package         = false
   local_existing_package = "../../dist/src.python.soft_sensors/lambda.zip"

@@ -33,7 +33,8 @@ def test_shc():
 
     assert transformed.shape == expected_shape
     assert transformed.dtypes.astype(str).to_dict() == expected_schema
-    assert result["shc"][0] == pytest.approx(749.8125)
+    assert result["shc"].iloc[0] == pytest.approx(749.8125)
+    assert sensor.to_response(result) == {"2023-01-01 00:00:00": 749}
 
 def test_calculate():
     data = {
