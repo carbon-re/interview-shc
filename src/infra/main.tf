@@ -4,9 +4,13 @@ module "lambda_function" {
 
   function_name = "shc-calculator"
   description   = "My awesome lambda function"
-  handler       = "src.python.soft_sensors.handler.handle"
+  handler       = "src.python.soft_sensors.main.handle"
   runtime       = "python3.11"
   memory_size   = 512
+
+  environment_variables = {
+    BUCKET_NAME = aws_s3_bucket.this.bucket
+  }
 
   attach_policy = true
   policy = "arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess"
